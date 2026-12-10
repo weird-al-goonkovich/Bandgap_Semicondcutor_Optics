@@ -953,9 +953,221 @@
       border-radius: 4px;
     }
 
+    /* ========================================================================
+       E-k (Energy vs. Crystal Momentum) Direct vs. Indirect Bandgap Section
+       ======================================================================== */
+    .ek-section {
+      margin-top: 16px;
+    }
+
+    .ek-header-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ek-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      transition: all 0.2s ease;
+    }
+
+    .ek-status-badge.direct {
+      background: rgba(40, 240, 130, 0.16);
+      border: 1px solid rgba(56, 255, 140, 0.65);
+      color: #caffdf;
+      box-shadow: 0 0 18px rgba(40, 240, 130, 0.2);
+    }
+
+    .ek-status-badge.indirect {
+      background: rgba(255, 135, 50, 0.16);
+      border: 1px solid rgba(255, 165, 65, 0.68);
+      color: #ffe2bd;
+      box-shadow: 0 0 18px rgba(255, 135, 50, 0.22);
+    }
+
+    .ek-status-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #38ff8c;
+      box-shadow: 0 0 10px #38ff8c;
+    }
+
+    .ek-status-badge.indirect .ek-status-dot {
+      background: #ffaa33;
+      box-shadow: 0 0 10px #ffaa33;
+    }
+
+    .ek-body {
+      padding: 14px 18px 16px;
+      display: grid;
+      grid-template-columns: 1.52fr 0.88fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .ek-canvas-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    #ekCanvas {
+      width: 100%;
+      height: 360px;
+      display: block;
+      border-radius: 14px;
+      background: radial-gradient(circle at 48% 48%, rgba(14, 26, 58, 0.78), rgba(4, 8, 20, 0.94));
+      border: 1px solid rgba(135, 210, 255, 0.16);
+      box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.78);
+      cursor: pointer;
+    }
+
+    .ek-live-caption {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--panel-inner);
+      border-left: 3px solid var(--accent-photon);
+      font-size: 13px;
+      line-height: 1.5;
+      color: #eaf5ff;
+      transition: border-color 0.2s ease;
+    }
+
+    .ek-live-caption.indirect {
+      border-left-color: #ffaa33;
+    }
+
+    .ek-live-caption strong {
+      color: #ffffff;
+    }
+
+    .ek-controls-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    input[type="range"].ek-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      margin: 12px 0 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38ff8c 0%, #4ef2ff 14%, #ffaa33 55%, #ff4d6a 100%);
+      outline: none;
+      border: 1px solid rgba(200, 235, 255, 0.25);
+      cursor: pointer;
+    }
+
+    input[type="range"].ek-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid #4ef2ff;
+      box-shadow: 0 0 12px rgba(78, 242, 255, 0.8), 0 2px 6px rgba(0, 0, 0, 0.6);
+      cursor: grab;
+    }
+
+    input[type="range"].ek-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid #4ef2ff;
+      box-shadow: 0 0 12px rgba(78, 242, 255, 0.8), 0 2px 6px rgba(0, 0, 0, 0.6);
+      cursor: grab;
+    }
+
+    input[type="range"]#ekEgSlider {
+      background: linear-gradient(90deg, #6e0e1e 0%, #ff2e2e 33%, #28e84b 55%, #1e6bff 70%, #b36bff 100%);
+    }
+
+    .ek-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .ek-compare-btn {
+      appearance: none;
+      background: rgba(8, 16, 36, 0.76);
+      border: 1px solid rgba(140, 210, 255, 0.2);
+      border-radius: 10px;
+      padding: 7px 10px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ek-compare-btn:hover {
+      background: rgba(20, 38, 78, 0.9);
+      border-color: rgba(130, 225, 255, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .ek-compare-btn span {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .ek-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .ek-mini-metric {
+      background: var(--panel-inner);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+
+    .ek-mini-metric .k {
+      display: block;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 3px;
+    }
+
+    .ek-mini-metric .v {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #f4fbff;
+    }
+
     /* Responsive Breakpoints */
     @media (max-width: 1120px) {
       .layout {
+        grid-template-columns: 1fr;
+      }
+      .ek-body {
         grid-template-columns: 1fr;
       }
       .concept-content {
@@ -1189,6 +1401,99 @@
       </div>
     </div>
 
+    <!-- Interactive E-k (Energy vs. Crystal Momentum) Band Diagram Section -->
+    <section class="card ek-section" aria-label="Direct vs. Indirect Bandgap E-k Diagram">
+      <div class="card-header">
+        <div>
+          <h2 class="section-title">Direct vs. Indirect Bandgap &mdash; <em>E&ndash;k</em> Dispersion Diagram</h2>
+          <div class="section-sub">Energy (<em>E</em>) vs. Crystal Momentum (<em>k</em>) &mdash; why direct-gap III&ndash;V LEDs (GaN, InGaN, AlGaAs) emit bright light while indirect-gap Silicon loses energy as heat</div>
+        </div>
+        <div class="ek-header-right">
+          <div class="ek-status-badge direct" id="ekStatusBadge">
+            <span class="ek-status-dot"></span>
+            <span id="ekStatusText">Direct Bandgap &mdash; Efficient Photon Emission</span>
+          </div>
+          <button type="button" class="btn btn-emit" id="btnEkRecombine" title="Trigger an electron-hole recombination animation in the E-k diagram">
+            <span>&#9889;</span> Trigger Recombination
+          </button>
+        </div>
+      </div>
+
+      <div class="ek-body">
+        <!-- Left: HiDPI E-k Canvas + Live Dynamic Caption -->
+        <div class="ek-canvas-col">
+          <canvas id="ekCanvas"></canvas>
+          <div class="ek-live-caption" id="ekLiveCaption">
+            <strong>Direct Bandgap (&Delta;k = 0.00):</strong> The conduction-band minimum aligns with the valence-band maximum at <strong>&Gamma; (k = 0)</strong>, so electrons drop vertically while conserving momentum and efficiently emit a <strong>530 nm</strong> photon.
+          </div>
+        </div>
+
+        <!-- Right: Momentum Offset Slider, Synced Eg Slider, Quick Contrast & Readouts -->
+        <div class="ek-controls-col">
+          <!-- Momentum Offset (Delta k) Slider -->
+          <div class="control-box">
+            <div class="labelrow">
+              <label for="ekDeltaKSlider">Momentum Offset, <em>&Delta;k</em> (CB Minimum Shift)</label>
+              <span class="value-readout" id="ekDeltaKVal">0.00</span>
+            </div>
+            <input type="range" class="ek-slider" id="ekDeltaKSlider" min="0.00" max="1.00" step="0.01" value="0.00" />
+            <div class="scale">
+              <span>0.00 (Direct, &Gamma;)</span>
+              <span>0.50</span>
+              <span>0.85 (Si X-valley)</span>
+              <span>1.00</span>
+            </div>
+
+            <div class="ek-compare-grid">
+              <button type="button" class="ek-compare-btn" id="btnEkCompareInGaN">
+                InGaN Green (LED)
+                <span>Direct &bull; E<sub>g</sub> = 2.34 eV, &Delta;k = 0.00</span>
+              </button>
+              <button type="button" class="ek-compare-btn" id="btnEkCompareSi">
+                Silicon (Si)
+                <span>Indirect &bull; E<sub>g</sub> = 1.12 eV, &Delta;k = 0.85</span>
+              </button>
+              <button type="button" class="ek-compare-btn" id="btnEkCompareGaN">
+                GaN (UV LED)
+                <span>Direct &bull; E<sub>g</sub> = 3.40 eV, &Delta;k = 0.00</span>
+              </button>
+              <button type="button" class="ek-compare-btn" id="btnEkCompareGe">
+                Germanium (Ge)
+                <span>Indirect &bull; E<sub>g</sub> = 0.67 eV, &Delta;k = 0.70</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Synchronized Band Gap Slider -->
+          <div class="control-box">
+            <div class="labelrow">
+              <label for="ekEgSlider">Band Gap Energy, <em>E<sub>g</sub></em> (Synced)</label>
+              <span class="value-readout" id="ekEgVal">2.34 eV</span>
+            </div>
+            <input type="range" class="ek-slider" id="ekEgSlider" min="0.50" max="4.00" step="0.01" value="2.34" />
+            <div class="scale">
+              <span>0.50 eV</span>
+              <span>1.65 eV (Red)</span>
+              <span>3.26 eV (UV)</span>
+              <span>4.00 eV</span>
+            </div>
+          </div>
+
+          <!-- Live E-k Physics Metrics -->
+          <div class="ek-metrics-row">
+            <div class="ek-mini-metric">
+              <span class="k">Momentum Conservation</span>
+              <span class="v" id="ekMomentumMetric" style="color: #7affb2;">&Delta;k = 0 (Direct)</span>
+            </div>
+            <div class="ek-mini-metric">
+              <span class="k">Dominant Output</span>
+              <span class="v" id="ekOutputMetric" style="color: var(--cyan);">530 nm Photon</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Collapsible "Physics Concept" Panel -->
     <details class="card concept-card" id="conceptPanel" open>
       <summary>
@@ -1233,21 +1538,23 @@
       const EV_TO_JOULE = 1.602e-19;      // J / eV
       const SPEED_OF_LIGHT = 2.998e8;     // m / s
 
-      // Real-world semiconductor material presets
+      // Real-world semiconductor material presets (including direct vs. indirect momentum offset Δk)
       const PRESETS = [
         {
           id: "ge",
           symbol: "Ge",
           name: "Ge (Germanium)",
           eg: 0.67,
+          deltaK: 0.70,
           approxNm: 1851,
-          note: "Infrared detectors, thermal night-vision optics & high-mobility photodetectors"
+          note: "Infrared detectors, thermal night-vision optics & high-mobility photodetectors (indirect band gap)"
         },
         {
           id: "si",
           symbol: "Si",
           name: "Si (Silicon)",
           eg: 1.12,
+          deltaK: 0.85,
           approxNm: 1107,
           note: "Solar cells & microelectronics, near-IR photodiodes (indirect band gap)"
         },
@@ -1256,48 +1563,54 @@
           symbol: "GaAs",
           name: "GaAs",
           eg: 1.42,
+          deltaK: 0.00,
           approxNm: 873,
-          note: "Near-IR remotes, fiber-optic laser diodes & high-efficiency space solar cells"
+          note: "Near-IR remotes, fiber-optic laser diodes & high-efficiency space solar cells (direct band gap)"
         },
         {
           id: "algaas",
           symbol: "AlGaAs",
           name: "AlGaAs",
           eg: 1.90,
+          deltaK: 0.00,
           approxNm: 653,
-          note: "Red LEDs, barcode scanners & optical indicator displays"
+          note: "Red LEDs, barcode scanners & optical indicator displays (direct band gap)"
         },
         {
           id: "algainp",
           symbol: "AlGaInP",
           name: "AlGaInP",
           eg: 2.10,
+          deltaK: 0.00,
           approxNm: 590,
-          note: "Amber/Yellow LEDs, automotive turn signals & high-brightness traffic beacons"
+          note: "Amber/Yellow LEDs, automotive turn signals & high-brightness traffic beacons (direct band gap)"
         },
         {
           id: "ingan-g",
           symbol: "InGaN (G)",
           name: "InGaN (Green)",
           eg: 2.34,
+          deltaK: 0.00,
           approxNm: 530,
-          note: "Green LEDs, full-color RGB micro-LED displays & optical heart-rate sensors"
+          note: "Green LEDs, full-color RGB micro-LED displays & optical heart-rate sensors (direct band gap)"
         },
         {
           id: "ingan-b",
           symbol: "InGaN (B)",
           name: "InGaN (Blue)",
           eg: 2.70,
+          deltaK: 0.00,
           approxNm: 459,
-          note: "Blue & white-phosphor solid-state lighting LEDs (2014 Nobel Prize in Physics)"
+          note: "Blue & white-phosphor solid-state lighting LEDs (direct band gap, 2014 Nobel Prize)"
         },
         {
           id: "gan",
           symbol: "GaN",
           name: "GaN",
           eg: 3.40,
+          deltaK: 0.00,
           approxNm: 365,
-          note: "Ultraviolet LEDs, Blu-ray / UV curing lasers & high-power RF electronics"
+          note: "Ultraviolet LEDs, Blu-ray / UV curing lasers & high-power RF electronics (direct band gap)"
         }
       ];
 
@@ -1305,6 +1618,8 @@
       const state = {
         targetEg: 2.34,
         displayEg: 2.34,
+        targetDeltaK: 0.00,
+        displayDeltaK: 0.00,
         continuous: true,
         paused: false,
         time: 0,
@@ -1318,7 +1633,17 @@
         photons: [],
         flashes: [],
         bgRipples: [],
-        ledGlowIntensity: 0.7
+        ledGlowIntensity: 0.7,
+        ekAutoTimer: 0,
+        ekAnim: {
+          active: false,
+          progress: 0,
+          duration: 1.55,
+          isIndirect: false,
+          deltaK: 0,
+          eg: 2.34
+        },
+        ekWaves: []
       };
 
       // DOM Elements
@@ -1326,7 +1651,24 @@
       const bgCtx = bgCanvas.getContext("2d");
       const simCanvas = document.getElementById("simCanvas");
       const simCtx = simCanvas.getContext("2d");
+      const ekCanvas = document.getElementById("ekCanvas");
+      const ekCtx = ekCanvas.getContext("2d");
       const ambientOverlay = document.getElementById("ambientOverlay");
+
+      const ekStatusBadge = document.getElementById("ekStatusBadge");
+      const ekStatusText = document.getElementById("ekStatusText");
+      const ekLiveCaption = document.getElementById("ekLiveCaption");
+      const ekDeltaKSlider = document.getElementById("ekDeltaKSlider");
+      const ekDeltaKVal = document.getElementById("ekDeltaKVal");
+      const ekEgSlider = document.getElementById("ekEgSlider");
+      const ekEgVal = document.getElementById("ekEgVal");
+      const ekMomentumMetric = document.getElementById("ekMomentumMetric");
+      const ekOutputMetric = document.getElementById("ekOutputMetric");
+      const btnEkRecombine = document.getElementById("btnEkRecombine");
+      const btnEkCompareInGaN = document.getElementById("btnEkCompareInGaN");
+      const btnEkCompareSi = document.getElementById("btnEkCompareSi");
+      const btnEkCompareGaN = document.getElementById("btnEkCompareGaN");
+      const btnEkCompareGe = document.getElementById("btnEkCompareGe");
 
       const egSlider = document.getElementById("egSlider");
       const egSliderVal = document.getElementById("egSliderVal");
@@ -1497,7 +1839,9 @@
             <div class="preset-meta">${p.eg.toFixed(2)} eV &bull; ~${p.approxNm} nm</div>
           `;
           btn.addEventListener("click", () => {
+            setDeltaK(p.deltaK, false);
             setBandGap(p.eg, true);
+            triggerEkRecombination();
           });
           presetsGrid.appendChild(btn);
         });
@@ -1588,6 +1932,71 @@
         if (triggerPulse) {
           spawnRecombinationPhoton();
         }
+
+        // Bidirectional sync with E-k Band Diagram controls & live caption
+        ekEgSlider.value = clamped.toFixed(2);
+        ekEgVal.textContent = `${clamped.toFixed(2)} eV`;
+        updateEkReadouts();
+      }
+
+      /**
+       * Updates Momentum Offset (Δk) and synchronizes E-k Status Badge, Live Caption & Metrics
+       */
+      function setDeltaK(newDk, triggerAnim = false) {
+        const clamped = Math.min(1.00, Math.max(0.00, Math.round(newDk * 100) / 100));
+        state.targetDeltaK = clamped;
+        ekDeltaKSlider.value = clamped.toFixed(2);
+        ekDeltaKVal.textContent = clamped.toFixed(2);
+        updateEkReadouts();
+        if (triggerAnim) {
+          triggerEkRecombination();
+        }
+      }
+
+      function updateEkReadouts() {
+        const eg = state.targetEg;
+        const dk = state.targetDeltaK;
+        const lambdaNm = HC_EV_NM / eg;
+        const lambdaRound = Math.round(lambdaNm);
+        const isIndirect = dk > 0.08;
+        const spec = wavelengthToSpectrumInfo(lambdaNm);
+
+        ekStatusBadge.classList.toggle("direct", !isIndirect);
+        ekStatusBadge.classList.toggle("indirect", isIndirect);
+        ekLiveCaption.classList.toggle("indirect", isIndirect);
+
+        if (!isIndirect) {
+          ekStatusText.textContent = "Direct Bandgap — Efficient Photon Emission";
+          ekMomentumMetric.textContent = `Δk = ${dk.toFixed(2)} (Direct at Γ)`;
+          ekMomentumMetric.style.color = "#7affb2";
+          ekOutputMetric.textContent = `${lambdaRound} nm Photon (${spec.region.replace("Visible • ", "")})`;
+          ekOutputMetric.style.color = spec.cssRgb;
+          ekLiveCaption.innerHTML =
+            `<strong>Direct Bandgap (&Delta;k = ${dk.toFixed(2)}):</strong> The conduction-band minimum aligns directly above the valence-band maximum at <strong>&Gamma; (k = 0)</strong>. Electrons recombine vertically while conserving crystal momentum, efficiently emitting a <strong>${lambdaRound} nm</strong> (${eg.toFixed(2)} eV) photon.`;
+        } else {
+          ekStatusText.textContent = "Indirect Bandgap — Phonon Required (Mostly Heat)";
+          ekMomentumMetric.textContent = `Δk = ${dk.toFixed(2)} (Phonon Needed)`;
+          ekMomentumMetric.style.color = "#ffbe6b";
+          ekOutputMetric.textContent = `Heat / Phonon (λ = ${lambdaRound} nm rare)`;
+          ekOutputMetric.style.color = "#ffaa33";
+          ekLiveCaption.innerHTML =
+            `<strong>Indirect Bandgap (&Delta;k = ${dk.toFixed(2)}):</strong> Because the CB minimum is shifted away from <strong>&Gamma; (k = 0)</strong>, conservation of momentum requires emitting or absorbing a lattice vibration (<strong>phonon</strong>) to bridge &Delta;k before dropping—making <strong>${lambdaRound} nm</strong> photon emission rare and losing most energy as <strong>heat</strong>.`;
+        }
+      }
+
+      function triggerEkRecombination() {
+        const dk = state.targetDeltaK;
+        const isIndirect = dk > 0.08;
+        state.ekAnim = {
+          active: true,
+          progress: 0,
+          duration: isIndirect ? 1.85 : 1.15,
+          isIndirect,
+          deltaK: dk,
+          eg: state.targetEg,
+          emittedMid: false,
+          emittedEnd: false
+        };
       }
 
       /**
@@ -1675,6 +2084,7 @@
        */
       let bgWidth = 0, bgHeight = 0;
       let simWidth = 0, simHeight = 0;
+      let ekWidth = 0, ekHeight = 0;
 
       function resizeCanvases() {
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
@@ -1693,6 +2103,16 @@
         simCanvas.width = Math.round(simWidth * dpr);
         simCanvas.height = Math.round(simHeight * dpr);
         simCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        // E-k Dispersion Diagram HiDPI Canvas
+        if (ekCanvas) {
+          const ekRect = ekCanvas.getBoundingClientRect();
+          ekWidth = ekRect.width;
+          ekHeight = ekRect.height;
+          ekCanvas.width = Math.round(ekWidth * dpr);
+          ekCanvas.height = Math.round(ekHeight * dpr);
+          ekCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
       }
 
       /**
@@ -2570,6 +2990,611 @@
       }
 
       /**
+       * Helper: Draws a high-contrast wavy arrow (used for Photon & Phonon vectors in E-k diagram)
+       */
+      function drawWavyArrow(ctx, x1, y1, x2, y2, color, amp, cycles, dashed = false, lineWidth = 2.6, phase = 0) {
+        const dx = x2 - x1;
+        const dy = y2 - y1;
+        const len = Math.hypot(dx, dy);
+        if (len < 12) return;
+        const angle = Math.atan2(dy, dx);
+
+        ctx.save();
+        ctx.translate(x1, y1);
+        ctx.rotate(angle);
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        if (dashed) ctx.setLineDash([6, 4]);
+
+        ctx.beginPath();
+        const waveLen = Math.max(8, len - 10);
+        const steps = 48;
+        for (let i = 0; i <= steps; i++) {
+          const px = (waveLen * i) / steps;
+          const env = Math.sin((Math.PI * i) / steps);
+          const py = Math.sin((i / steps) * cycles * Math.PI * 2 - phase) * amp * (0.35 + 0.65 * env);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Crisp arrowhead
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(len, 0);
+        ctx.lineTo(len - 10, -5.5);
+        ctx.lineTo(len - 10, 5.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      /**
+       * Renders the HiDPI Interactive E-k (Energy vs. Crystal Momentum) Band Diagram
+       */
+      function renderEkDiagram(dt, t) {
+        if (!ekCtx || ekWidth <= 0 || ekHeight <= 0) return;
+        const ctx = ekCtx;
+        const w = ekWidth;
+        const h = ekHeight;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Smooth interpolation of Δk and Eg
+        state.displayDeltaK += (state.targetDeltaK - state.displayDeltaK) * Math.min(1, dt * 14);
+        const eg = state.displayEg;
+        const dk = state.displayDeltaK;
+        const isIndirect = dk > 0.08;
+        const lambdaNm = HC_EV_NM / eg;
+        const spec = wavelengthToSpectrumInfo(lambdaNm);
+
+        // Coordinate mapping: k in [-1.15, +1.55], E in [-1.45, +5.15]
+        const padLeft = 64;
+        const padRight = 32;
+        const padTop = 30;
+        const padBottom = 42;
+        const plotW = w - padLeft - padRight;
+        const plotH = h - padTop - padBottom;
+
+        const kMin = -1.15;
+        const kMax = 1.55;
+        const eMin = -1.45;
+        const eMax = 5.15;
+
+        const kToX = (k) => padLeft + ((k - kMin) / (kMax - kMin)) * plotW;
+        const eToY = (e) => padTop + ((eMax - e) / (eMax - eMin)) * plotH;
+
+        const gammaX = kToX(0);
+        const zeroEY = eToY(0);
+        const cbMinX = kToX(dk);
+        const cbMinY = eToY(eg);
+
+        // 1. Subtle Coordinate Grid
+        ctx.save();
+        ctx.strokeStyle = "rgba(130, 200, 255, 0.07)";
+        ctx.lineWidth = 1;
+        for (let eTick = -1; eTick <= 5; eTick++) {
+          const gy = eToY(eTick);
+          ctx.beginPath();
+          ctx.moveTo(padLeft, gy);
+          ctx.lineTo(w - padRight, gy);
+          ctx.stroke();
+        }
+        [-1.0, -0.5, 0, 0.5, 1.0].forEach((kTick) => {
+          const gx = kToX(kTick);
+          ctx.beginPath();
+          ctx.moveTo(gx, padTop);
+          ctx.lineTo(gx, h - padBottom);
+          ctx.stroke();
+        });
+        ctx.restore();
+
+        // 2. Axes: Energy E (eV) on Y-axis, Crystal Momentum k on X-axis, Γ (k = 0) reference
+        ctx.save();
+        // Horizontal zero-energy baseline (E = 0)
+        ctx.strokeStyle = "rgba(180, 220, 255, 0.35)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, zeroEY);
+        ctx.lineTo(w - padRight, zeroEY);
+        ctx.stroke();
+
+        // Bottom k-axis line
+        const kAxisY = h - padBottom;
+        ctx.strokeStyle = "rgba(185, 225, 255, 0.58)";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, kAxisY);
+        ctx.lineTo(w - padRight + 4, kAxisY);
+        ctx.stroke();
+        // Right arrowhead on k-axis
+        ctx.fillStyle = "rgba(185, 225, 255, 0.85)";
+        ctx.beginPath();
+        ctx.moveTo(w - padRight + 10, kAxisY);
+        ctx.lineTo(w - padRight + 2, kAxisY - 4.5);
+        ctx.lineTo(w - padRight + 2, kAxisY + 4.5);
+        ctx.closePath();
+        ctx.fill();
+
+        // Left E-axis line
+        ctx.beginPath();
+        ctx.moveTo(padLeft, kAxisY);
+        ctx.lineTo(padLeft, padTop - 4);
+        ctx.stroke();
+        // Top arrowhead on E-axis
+        ctx.beginPath();
+        ctx.moveTo(padLeft, padTop - 10);
+        ctx.lineTo(padLeft - 4.5, padTop - 2);
+        ctx.lineTo(padLeft + 4.5, padTop - 2);
+        ctx.closePath();
+        ctx.fill();
+
+        // Axis Titles (projector-legible)
+        ctx.font = "700 12.5px Inter, -apple-system, sans-serif";
+        ctx.fillStyle = "#e6f4ff";
+        ctx.textAlign = "left";
+        ctx.fillText("Energy, E (eV)", padLeft - 46, padTop - 13);
+
+        ctx.textAlign = "right";
+        ctx.fillText("Crystal Momentum, k", w - padRight + 6, h - 10);
+
+        // Energy Y-axis tick labels
+        ctx.font = "700 11px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.textAlign = "right";
+        for (let eTick = 0; eTick <= 4; eTick++) {
+          const ty = eToY(eTick);
+          ctx.strokeStyle = "rgba(185, 225, 255, 0.6)";
+          ctx.beginPath();
+          ctx.moveTo(padLeft - 5, ty);
+          ctx.lineTo(padLeft, ty);
+          ctx.stroke();
+          ctx.fillStyle = eTick === 0 ? "#ff9ec7" : "#a8c7e8";
+          ctx.fillText(`${eTick}.0`, padLeft - 9, ty + 4);
+        }
+
+        // Γ (k = 0) vertical dashed reference line & label
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(gammaX, padTop);
+        ctx.lineTo(gammaX, kAxisY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.font = "800 12.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.fillStyle = "#ffffff";
+        ctx.textAlign = "center";
+        ctx.fillText("Γ (k = 0)", gammaX, kAxisY + 17);
+
+        // X-valley symmetry marker at k = 1.0
+        const xValX = kToX(1.0);
+        ctx.strokeStyle = "rgba(255, 185, 95, 0.35)";
+        ctx.setLineDash([3, 5]);
+        ctx.beginPath();
+        ctx.moveTo(xValX, padTop + 18);
+        ctx.lineTo(xValX, kAxisY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = "700 11.5px ui-monospace, SFMono-Regular, Menlo, monospace";
+        ctx.fillStyle = "#ffbe6b";
+        ctx.fillText("X (k = 1.0)", xValX, kAxisY + 17);
+        ctx.restore();
+
+        // 3. Valence Band (VB) — Downward-opening parabola peaking at (k = 0, E = 0)
+        const vbCurv = 1.25;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(padLeft, padTop, plotW, plotH);
+        ctx.clip();
+
+        ctx.beginPath();
+        const vbSamples = 90;
+        let firstVb = true;
+        for (let i = 0; i <= vbSamples; i++) {
+          const k = kMin + ((kMax - kMin) * i) / vbSamples;
+          const e = -vbCurv * k * k;
+          const px = kToX(k);
+          const py = eToY(e);
+          if (firstVb) {
+            ctx.moveTo(px, py);
+            firstVb = false;
+          } else {
+            ctx.lineTo(px, py);
+          }
+        }
+        // Subtle shaded valence band fill
+        ctx.lineTo(kToX(kMax), kAxisY);
+        ctx.lineTo(kToX(kMin), kAxisY);
+        ctx.closePath();
+        const vbGrad = ctx.createLinearGradient(0, zeroEY, 0, kAxisY);
+        vbGrad.addColorStop(0, "rgba(255, 110, 175, 0.28)");
+        vbGrad.addColorStop(1, "rgba(85, 22, 72, 0.08)");
+        ctx.fillStyle = vbGrad;
+        ctx.fill();
+
+        // Crisp Valence Band parabola curve
+        ctx.beginPath();
+        for (let i = 0; i <= vbSamples; i++) {
+          const k = kMin + ((kMax - kMin) * i) / vbSamples;
+          const e = -vbCurv * k * k;
+          const px = kToX(k);
+          const py = eToY(e);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = "#ff7eb8";
+        ctx.shadowColor = "rgba(255, 126, 184, 0.7)";
+        ctx.shadowBlur = 10;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+
+        // 4. Conduction Band (CB) — Upward-opening parabola with minimum at (k = Δk, E = Eg)
+        const cbCurv = 1.35;
+        ctx.beginPath();
+        for (let i = 0; i <= vbSamples; i++) {
+          const k = kMin + ((kMax - kMin) * i) / vbSamples;
+          const e = eg + cbCurv * (k - dk) * (k - dk);
+          const px = kToX(k);
+          const py = eToY(e);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.lineTo(kToX(kMax), padTop);
+        ctx.lineTo(kToX(kMin), padTop);
+        ctx.closePath();
+        const cbGrad = ctx.createLinearGradient(0, padTop, 0, cbMinY);
+        cbGrad.addColorStop(0, "rgba(20, 95, 165, 0.12)");
+        cbGrad.addColorStop(1, "rgba(78, 242, 255, 0.30)");
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = cbGrad;
+        ctx.fill();
+
+        ctx.beginPath();
+        for (let i = 0; i <= vbSamples; i++) {
+          const k = kMin + ((kMax - kMin) * i) / vbSamples;
+          const e = eg + cbCurv * (k - dk) * (k - dk);
+          const px = kToX(k);
+          const py = eToY(e);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = "#4ef2ff";
+        ctx.shadowColor = "rgba(78, 242, 255, 0.75)";
+        ctx.shadowBlur = 11;
+        ctx.lineWidth = 3.2;
+        ctx.stroke();
+        ctx.restore();
+
+        // Band Labels (High-contrast, projector-legible)
+        ctx.save();
+        ctx.font = "700 12.5px Inter, -apple-system, sans-serif";
+        ctx.fillStyle = "#8cf6ff";
+        ctx.textAlign = "left";
+        ctx.fillText(`Conduction Band (CB) • min at (Δk=${dk.toFixed(2)}, Eg=${eg.toFixed(2)} eV)`, padLeft + 10, padTop + 18);
+
+        ctx.fillStyle = "#ffadd2";
+        ctx.fillText("Valence Band (VB) • peak at (Γ, 0 eV)", padLeft + 10, kAxisY - 10);
+        ctx.restore();
+
+        // 5. Transition Pathway Geometry (Direct vs. Indirect)
+        ctx.save();
+        if (!isIndirect) {
+          // DIRECT BANDGAP: Straight vertical radiative drop from (Γ, Eg) -> (Γ, 0)
+          ctx.strokeStyle = spec.cssRgb;
+          ctx.shadowColor = spec.cssRgb;
+          ctx.shadowBlur = 10;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(cbMinX, cbMinY + 11);
+          ctx.lineTo(gammaX, zeroEY - 13);
+          ctx.stroke();
+
+          // Downward arrowhead at VB peak
+          ctx.fillStyle = spec.cssRgb;
+          ctx.beginPath();
+          ctx.moveTo(gammaX, zeroEY - 10);
+          ctx.lineTo(gammaX - 6, zeroEY - 21);
+          ctx.lineTo(gammaX + 6, zeroEY - 21);
+          ctx.closePath();
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          // Static + Gently Animated Horizontal Wavy Photon Arrow
+          const midY = 0.5 * (cbMinY + zeroEY);
+          const photonStartX = gammaX + 16;
+          const photonEndX = Math.min(w - padRight - 14, gammaX + 165);
+          drawWavyArrow(
+            ctx,
+            photonStartX,
+            midY,
+            photonEndX,
+            midY,
+            spec.cssRgb,
+            7.5,
+            4.5 + eg * 1.1,
+            spec.isIR || spec.isUV,
+            2.8,
+            t * 8.5
+          );
+
+          // Photon label pill
+          const photonLabel = spec.isIR
+            ? `Photon • IR (${Math.round(lambdaNm)} nm)`
+            : spec.isUV
+              ? `Photon • UV (${Math.round(lambdaNm)} nm)`
+              : `Photon (λ = ${Math.round(lambdaNm)} nm, ${eg.toFixed(2)} eV)`;
+          ctx.font = "700 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+          const lw = ctx.measureText(photonLabel).width + 16;
+          const lx = photonStartX + 4;
+          const ly = midY - 30;
+          ctx.fillStyle = "rgba(6, 14, 34, 0.9)";
+          ctx.strokeStyle = spec.cssRgb;
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(lx, ly, lw, 22, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.textAlign = "left";
+          ctx.fillText(photonLabel, lx + 8, ly + 15);
+        } else {
+          // INDIRECT BANDGAP: Horizontal Wavy Phonon Arrow (CB min -> Γ) + Dashed Low-Probability Vertical Drop
+          const phononY = cbMinY;
+          drawWavyArrow(
+            ctx,
+            cbMinX - 11,
+            phononY,
+            gammaX + 10,
+            phononY,
+            "#ffaa33",
+            6.5,
+            3.5,
+            false,
+            2.8,
+            t * 6.5
+          );
+
+          // Label for Phonon / Lattice Vibration (Δk)
+          const phMidX = 0.5 * (cbMinX + gammaX);
+          const phLabel = `Phonon / Lattice Vibration (Δk = ${dk.toFixed(2)})`;
+          ctx.font = "700 11.5px Inter, -apple-system, sans-serif";
+          const plw = ctx.measureText(phLabel).width + 16;
+          const plx = Math.max(padLeft + 6, Math.min(w - padRight - plw - 4, phMidX - plw / 2));
+          const ply = Math.max(padTop + 26, phononY - 34);
+          ctx.fillStyle = "rgba(44, 22, 8, 0.92)";
+          ctx.strokeStyle = "#ffaa33";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.roundRect(plx, ply, plw, 21, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#ffe3b8";
+          ctx.textAlign = "left";
+          ctx.fillText(phLabel, plx + 8, ply + 14.5);
+
+          // Virtual intermediate state dot at (Γ, Eg)
+          ctx.strokeStyle = "rgba(255, 190, 95, 0.85)";
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.arc(gammaX, cbMinY, 6, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          // Dashed low-probability vertical drop from (Γ, Eg) -> (Γ, 0)
+          ctx.strokeStyle = "rgba(255, 130, 90, 0.72)";
+          ctx.lineWidth = 2.4;
+          ctx.setLineDash([7, 6]);
+          ctx.beginPath();
+          ctx.moveTo(gammaX, cbMinY + 9);
+          ctx.lineTo(gammaX, zeroEY - 13);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = "rgba(255, 130, 90, 0.85)";
+          ctx.beginPath();
+          ctx.moveTo(gammaX, zeroEY - 10);
+          ctx.lineTo(gammaX - 5.5, zeroEY - 20);
+          ctx.lineTo(gammaX + 5.5, zeroEY - 20);
+          ctx.closePath();
+          ctx.fill();
+
+          // Label for low-probability heat loss
+          const dropMidY = 0.5 * (cbMinY + zeroEY);
+          const heatLabel = "Low-Probability Drop (Mostly Heat)";
+          ctx.font = "700 11.5px Inter, -apple-system, sans-serif";
+          const hlw = ctx.measureText(heatLabel).width + 16;
+          const hlx = gammaX + 14;
+          const hly = dropMidY - 10;
+          ctx.fillStyle = "rgba(42, 14, 24, 0.9)";
+          ctx.strokeStyle = "rgba(255, 120, 95, 0.75)";
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.roundRect(hlx, hly, hlw, 21, 6);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#ffd6c8";
+          ctx.textAlign = "left";
+          ctx.fillText(heatLabel, hlx + 8, hly + 14.5);
+        }
+        ctx.restore();
+
+        // 6. Stationary Electron (e-) at CB minimum & Hole (h+) at VB peak
+        ctx.save();
+        // Hole marker at (Γ, 0)
+        ctx.shadowColor = "#ff8ec2";
+        ctx.shadowBlur = 12;
+        ctx.strokeStyle = "#ff9ec7";
+        ctx.lineWidth = 2.8;
+        ctx.fillStyle = "rgba(12, 8, 24, 0.92)";
+        ctx.beginPath();
+        ctx.arc(gammaX, zeroEY, 9, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#ffc7e2";
+        ctx.font = "800 11px ui-monospace, monospace";
+        ctx.textAlign = "center";
+        ctx.fillText("+", gammaX, zeroEY + 4);
+
+        // Electron marker at (Δk, Eg)
+        ctx.shadowColor = "#4ef2ff";
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = "#56f4ff";
+        ctx.beginPath();
+        ctx.arc(cbMinX, cbMinY, 8.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#031322";
+        ctx.font = "900 12px ui-monospace, monospace";
+        ctx.fillText("−", cbMinX, cbMinY + 4);
+        ctx.restore();
+
+        // 7. Continuous Recombination Auto-Loop & Active Two-Step / Direct Animation
+        if (!state.paused && state.continuous) {
+          state.ekAutoTimer += dt;
+          if (!state.ekAnim.active && state.ekAutoTimer >= 1.15) {
+            state.ekAutoTimer = 0;
+            triggerEkRecombination();
+          }
+        }
+
+        if (state.ekAnim.active) {
+          if (!state.paused) {
+            state.ekAnim.progress += dt / state.ekAnim.duration;
+          }
+          const p = Math.min(1, state.ekAnim.progress);
+
+          let ex = cbMinX;
+          let ey = cbMinY;
+
+          if (!state.ekAnim.isIndirect) {
+            // Direct: vertical drop along k = 0
+            const ease = p * p * (3 - 2 * p);
+            ex = cbMinX + (gammaX - cbMinX) * ease;
+            ey = cbMinY + (zeroEY - cbMinY) * ease;
+            if (p >= 0.92 && !state.ekAnim.emittedEnd) {
+              state.ekAnim.emittedEnd = true;
+              state.ekWaves.push({
+                kind: "photon",
+                x: gammaX + 12,
+                y: 0.5 * (cbMinY + zeroEY),
+                age: 0,
+                maxAge: 1.15,
+                color: spec.cssRgb,
+                rgb: spec.rgbTriplet,
+                dashed: spec.isIR || spec.isUV,
+                eg
+              });
+            }
+          } else {
+            // Indirect: Step 1 (0..0.48) horizontal momentum shift -> Step 2 (0.48..1.0) dashed vertical drop
+            if (p < 0.48) {
+              const s1 = p / 0.48;
+              const ease1 = s1 * s1 * (3 - 2 * s1);
+              ex = cbMinX + (gammaX - cbMinX) * ease1;
+              ey = cbMinY;
+              if (s1 >= 0.45 && !state.ekAnim.emittedMid) {
+                state.ekAnim.emittedMid = true;
+                state.ekWaves.push({
+                  kind: "phonon",
+                  x: 0.5 * (cbMinX + gammaX),
+                  y: cbMinY,
+                  age: 0,
+                  maxAge: 1.0,
+                  color: "#ffaa33",
+                  rgb: "255, 170, 51"
+                });
+              }
+            } else {
+              const s2 = (p - 0.48) / 0.52;
+              const ease2 = s2 * s2 * (3 - 2 * s2);
+              ex = gammaX;
+              ey = cbMinY + (zeroEY - cbMinY) * ease2;
+              if (s2 >= 0.92 && !state.ekAnim.emittedEnd) {
+                state.ekAnim.emittedEnd = true;
+                state.ekWaves.push({
+                  kind: "heat",
+                  x: gammaX,
+                  y: zeroEY,
+                  age: 0,
+                  maxAge: 0.95,
+                  color: "#ff7b54",
+                  rgb: "255, 123, 84"
+                });
+              }
+            }
+          }
+
+          // Draw animated recombining electron orb
+          ctx.save();
+          const orbColor = state.ekAnim.isIndirect ? "#ffbe55" : spec.cssRgb;
+          ctx.shadowColor = orbColor;
+          ctx.shadowBlur = 18;
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(ex, ey, 7.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = orbColor;
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.restore();
+
+          if (state.ekAnim.progress >= 1) {
+            state.ekAnim.active = false;
+            state.ekAutoTimer = 0;
+          }
+        }
+
+        // 8. Render Emitted Photon / Phonon / Thermal Ripple Effects
+        for (let i = state.ekWaves.length - 1; i >= 0; i--) {
+          const wv = state.ekWaves[i];
+          if (!state.paused) {
+            wv.age += dt;
+          }
+          const frac = wv.age / wv.maxAge;
+          if (frac >= 1) {
+            state.ekWaves.splice(i, 1);
+            continue;
+          }
+          const alpha = 1 - frac;
+
+          ctx.save();
+          if (wv.kind === "photon") {
+            // Burst flash + propagating photon highlight pulse
+            const travelX = wv.x + frac * 170;
+            ctx.globalAlpha = alpha;
+            drawWavyArrow(
+              ctx,
+              travelX,
+              wv.y,
+              Math.min(w - padRight - 10, travelX + 86),
+              wv.y,
+              wv.color,
+              9,
+              4 + wv.eg,
+              wv.dashed,
+              3.2,
+              t * 14
+            );
+          } else {
+            // Expanding phonon or thermal lattice vibration ripple ring
+            const r = 10 + frac * (wv.kind === "heat" ? 56 : 44);
+            ctx.strokeStyle = `rgba(${wv.rgb}, ${alpha.toFixed(3)})`;
+            ctx.lineWidth = 2.4;
+            ctx.setLineDash([5, 4]);
+            ctx.beginPath();
+            ctx.arc(wv.x, wv.y, r, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+          ctx.restore();
+        }
+      }
+
+      /**
        * Event Listeners: Sliders, Buttons, Spectrum Bar Dragging, Canvas Click
        */
       egSlider.addEventListener("input", (e) => {
@@ -2589,6 +3614,54 @@
           togglePause(false);
         }
         spawnRecombinationPhoton();
+        triggerEkRecombination();
+      });
+
+      // E-k Diagram Controls & Bidirectional Sync
+      ekDeltaKSlider.addEventListener("input", (e) => {
+        setDeltaK(parseFloat(e.target.value), false);
+      });
+
+      ekEgSlider.addEventListener("input", (e) => {
+        setBandGap(parseFloat(e.target.value), false);
+      });
+
+      btnEkRecombine.addEventListener("click", () => {
+        if (state.paused) {
+          togglePause(false);
+        }
+        triggerEkRecombination();
+      });
+
+      ekCanvas.addEventListener("click", () => {
+        if (state.paused) {
+          togglePause(false);
+        }
+        triggerEkRecombination();
+      });
+
+      btnEkCompareInGaN.addEventListener("click", () => {
+        setDeltaK(0.00, false);
+        setBandGap(2.34, true);
+        triggerEkRecombination();
+      });
+
+      btnEkCompareSi.addEventListener("click", () => {
+        setDeltaK(0.85, false);
+        setBandGap(1.12, true);
+        triggerEkRecombination();
+      });
+
+      btnEkCompareGaN.addEventListener("click", () => {
+        setDeltaK(0.00, false);
+        setBandGap(3.40, true);
+        triggerEkRecombination();
+      });
+
+      btnEkCompareGe.addEventListener("click", () => {
+        setDeltaK(0.70, false);
+        setBandGap(0.67, true);
+        triggerEkRecombination();
       });
 
       simCanvas.addEventListener("click", () => {
@@ -2668,6 +3741,7 @@
 
         renderQuantumBackground(state.time);
         renderSimulation(dt, state.time);
+        renderEkDiagram(dt, state.time);
 
         requestAnimationFrame(animate);
       }
@@ -2676,7 +3750,9 @@
       buildPresetsUI();
       initCarriersAndBackground();
       resizeCanvases();
+      setDeltaK(0.00, false);
       setBandGap(2.34, true); // Start with InGaN (Green) 2.34 eV / ~530 nm visible preset
+      triggerEkRecombination();
       requestAnimationFrame(animate);
     })();
   </script>
